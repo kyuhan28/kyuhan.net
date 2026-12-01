@@ -22,7 +22,7 @@ export default function App() {
       <Intro onReveal={onReveal} />
       {!deskFailed && <DeskExperience revealed={ready} siteRef={siteRef} controls={desk} onView={setView} onExit={leaveDesk} />}
       <div className="site" ref={siteRef} data-view={view}>
-        <DesktopEnvironment onBackToDesk={deskFailed ? undefined : backToDesk} />
+        <DesktopEnvironment onBackToDesk={deskFailed ? undefined : backToDesk} start={ready} />
       </div>
       <Grain />
       <Cursor />

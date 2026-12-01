@@ -1,9 +1,9 @@
-import InkBackground from '../kokonutui/InkBackground'
+import KoiWallpaper from './KoiWallpaper'
 
-export default function DesktopWallpaper() {
+export default function DesktopWallpaper({ start, paused }) {
   return (
     <div className="os-wallpaper" aria-hidden="true">
-      <InkBackground text="WELCOME" accent="#9fb4ff" rainbow className="os-ink">{null}</InkBackground>
+      <KoiWallpaper start={start} paused={paused} />
     </div>
   )
 }

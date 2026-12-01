@@ -9,7 +9,7 @@ import StartMenu from './StartMenu'
 import { saveRects } from './windowMemory'
 import './desktop.css'
 
-export default function DesktopEnvironment({ onBackToDesk }) {
+export default function DesktopEnvironment({ onBackToDesk, start = true }) {
   const [state, dispatch] = useReducer(desktopReducer, undefined, initialDesktop)
   const workspace = useRef(null)
   const startRef = useRef(null)
@@ -59,11 +59,12 @@ export default function DesktopEnvironment({ onBackToDesk }) {
 
   const open = useCallback((id) => dispatch({ type: 'open', id }), [])
   const topId = [...state.order].reverse().find((id) => isShown(state.windows[id]))
+  const covered = APPS.some((a) => state.windows[a.id].state === 'maximized')
 
   return (
     <div className="os" data-start-open={state.startOpen || undefined}>
       <div className="os-desktop" ref={workspace} onPointerDown={(e) => { if (e.target === e.currentTarget || e.target.closest('.os-wallpaper')) dispatch({ type: 'selectIcon', icon: null }) }}>
-        <DesktopWallpaper />
+        <DesktopWallpaper start={start} paused={covered} />
         <ul className="os-icons" aria-label="Desktop">
           {APPS.map((app) => (
             <li key={app.id}>

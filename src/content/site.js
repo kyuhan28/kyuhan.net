@@ -14,12 +14,6 @@ export const site = {
     bio: [
       'I also enjoy creating these websites and web applications with fun and interactive user interfaces.',
     ],
-
-    ps: [
-      'P.S, the background is a reactive Ink effect that responds to your mouse or touch movements. Click and drag around to see the ink!',
-      'The sticky notes on the monitor too? They are also interactive and react to your mouse or touch movements, but not as cool.',
-      'Credits given to KokonutUI for the ink effect, sticky notes, and immersive wallpapers!',
-    ],
     facts: [
       { term: 'Based in', detail: 'Manhattan, NY' },
       { term: 'Studying', detail: 'Computer Science' },
